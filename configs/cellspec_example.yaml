@@ -1,0 +1,44 @@
+# hicbench cellspec --config configs/cellspec_example.yaml
+# Cell-type specificity of predicted loops: the same models (here trained on GM12878 only) predicted in
+# three other cell lines, loops called with four loop callers.
+output_dir: results/cellspec
+format: both
+cells: [H1, IMR90, K562]
+ground_truth: Raw Hi-C
+
+callers:                          # sets: one path with {cell}, or {cell: path}
+  SIP:
+    format: sip
+    sets:
+      Raw Hi-C:     "loops/sip/{cell}/raw/Loops.txt"
+      C.Origami:    "loops/sip/{cell}/corigami/Loops.txt"
+      Epiphany:     "loops/sip/{cell}/epiphany/Loops.txt"
+      HiCDiffusion: "loops/sip/{cell}/hicdiffusion/Loops.txt"
+  HiCCUPS:
+    format: hiccups
+    sets:
+      Raw Hi-C:     "loops/hiccups/{cell}/raw/merged_loops.bedpe"
+      C.Origami:    "loops/hiccups/{cell}/corigami/merged_loops.bedpe"
+      Epiphany:     "loops/hiccups/{cell}/epiphany/merged_loops.bedpe"
+      HiCDiffusion: "loops/hiccups/{cell}/hicdiffusion/merged_loops.bedpe"
+
+references:                       # optional: ChIA-PET / HiChIP loops per assay (>= 2 cell lines per assay)
+  CTCF ChIA-PET:
+    H1: references/H1/CTCF_ChIA-PET.bedpe
+    IMR90: references/IMR90/CTCF_ChIA-PET.bedpe
+    K562: references/K562/CTCF_ChIA-PET.bedpe
+  Pol II ChIA-PET:
+    H1: references/H1/POLR2A_ChIA-PET.bedpe
+    IMR90: references/IMR90/POLR2A_ChIA-PET.bedpe
+    K562: references/K562/POLR2A_ChIA-PET.bedpe
+
+options:
+  resolution: 10000               # loops become (chrom, anchor-1 bin, anchor-2 bin) at this resolution
+  tolerance: 1                    # bins; two loops match when both anchors are within this many bins
+  min_distance: 10000             # loops outside [min_distance, max_distance] are dropped
+  max_distance: 2000000
+  min_loops: 30                   # loop sets with fewer loops are reported but flagged unreliable
+  specific_mode: union_callers    # GT loop is cell-specific if NO caller finds it in the other cells | same_caller
+  n_boot: 1000                    # chromosome-block bootstrap for the nCSI confidence interval
+  seed: 1
+  n_ref: 10000                    # strongest reference loops per cell (equalises depth between cell lines)

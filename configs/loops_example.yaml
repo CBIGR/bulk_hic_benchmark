@@ -1,0 +1,60 @@
+# hicbench loops --config configs/loops_example.yaml
+# Loop evidence analysis of one cell line (here K562): loop calls on predicted maps vs loop calls on the
+# experimental (ground-truth) Hi-C map, for every loop caller.
+output_dir: results/loops_K562
+format: both                      # csv | xlsx | both  (summary tables)
+ground_truth: Raw Hi-C            # name of the ground-truth set in every caller below
+
+callers:                          # caller -> loop-file format + one loop file per set
+  SIP:
+    format: sip                   # sip | hiccups | mustache | lasca | bedpe | annotated | auto
+    sets:
+      Raw Hi-C:     loops/sip/K562/raw/Loops.txt
+      C.Origami:    loops/sip/K562/corigami/Loops.txt
+      Epiphany:     loops/sip/K562/epiphany/Loops.txt
+  HiCCUPS:
+    format: hiccups
+    sets:
+      Raw Hi-C:     loops/hiccups/K562/raw/merged_loops.bedpe
+      C.Origami:    loops/hiccups/K562/corigami/merged_loops.bedpe
+      Epiphany:     loops/hiccups/K562/epiphany/merged_loops.bedpe
+  Mustache:
+    format: mustache
+    sets:
+      Raw Hi-C:     loops/mustache/K562/raw_K562_mustache.tsv
+      C.Origami:    loops/mustache/K562/corigami_K562_mustache.tsv
+      Epiphany:     loops/mustache/K562/epiphany_K562_mustache.tsv
+  LASCA:
+    format: lasca
+    sets:                         # a folder or a glob with one file per chromosome is fine
+      Raw Hi-C:     "loops/lasca/K562/raw/LASCA_chr*_10000.bedpe"
+      C.Origami:    "loops/lasca/K562/corigami/LASCA_chr*_8192.bedpe"
+      Epiphany:     "loops/lasca/K562/epiphany/LASCA_chr*_10000.bedpe"
+
+resources:                        # anchor annotation (not needed for files that are already annotated)
+  gtf: resources/gencode.v48.basic.annotation.gtf.gz        # genes + promoters (TSS +/- 2 kb)
+  enhancers: resources/enhancer_K562.bed                    # enhancer regions (BED)
+  chipatlas: resources/Oth.Bld.10.AllAg.K-562.bed           # ChIP-Atlas peaks of the cell line (hg38, q < 1e-10)
+  collectri: download                                       # or a csv with TF,target columns
+  knocktf: resources/knocktf_K562.csv                       # columns gene, TF, label (1 = significant target)
+
+interaction_evidence:             # genomic loci interaction evidence: assay -> reference loops (BEDPE, hg38)
+  H3K4me3: references/K562/H3K4me3_HiChIP.bedpe
+  H3K4me1: references/K562/H3K4me1_HiChIP.bedpe
+  H3K27ac: references/K562/H3K27ac_HiChIP.bedpe
+  RAD21:   references/K562/RAD21_ChIA-PET.bedpe
+  Pol II:  references/K562/POLR2A_ChIA-PET.bedpe
+  CTCF:    references/K562/CTCF_ChIA-PET.bedpe
+
+options:
+  evidence_mode: pairwise         # pairwise (both anchors, revised manuscript) | one_anchor
+  regulatory_subset: enhancer_promoter   # loops scored for regulatory R / P: enhancer_promoter | all
+  match_slack: 1000               # bp; predicted vs ground-truth loop matching (both anchors)
+  match_grid: 10000               # round anchors to 10 kb before matching (models at 8192 bp); null = off
+  recovery_offset: 50             # bp; padding of anchors for the ChIA-PET / HiChIP recovery
+  min_marks: 2                    # interaction C: loops supported by >= this many assays
+  db_weights: {CollecTRI: 3, KnockTF: 2, ChIP-Atlas: 1}
+  cap: 1.0                        # R, P, C are clipped to [floor, cap] before the geometric mean
+  floor: 0.01
+  promoter_window: 2000
+  loop_table_format: csv          # per-loop tables: csv | tsv | xlsx

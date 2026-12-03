@@ -1,0 +1,69 @@
+# Example: compare the 3 synthetic models in 3 cell lines (run examples/run_example.sh first)
+# the example genome has only 5 chromosomes: 1-Mb blocks for the chromosome-drop test
+output_dir: results_example/compare
+format: csv
+metrics:
+- isl_pearson
+- oe
+- scc
+- norm_inv_mse
+- dsc
+runs:
+- model: GoodModel
+  dataset: CellA
+  performance: results_example/performance/GoodModel_CellA_chromosomes.csv
+  scc: results_example/scc/GoodModel_CellA_scc.csv
+  windows: results_example/performance/GoodModel_CellA_windows.csv
+  trained_cell_line: true
+  train_chromosomes:
+  - 18
+  - 19
+  - 20
+- model: BlurModel
+  dataset: CellA
+  performance: results_example/performance/BlurModel_CellA_chromosomes.csv
+  scc: results_example/scc/BlurModel_CellA_scc.csv
+  windows: results_example/performance/BlurModel_CellA_windows.csv
+- model: SeqModel
+  dataset: CellA
+  performance: results_example/performance/SeqModel_CellA_chromosomes.csv
+  scc: results_example/scc/SeqModel_CellA_scc.csv
+  windows: results_example/performance/SeqModel_CellA_windows.csv
+- model: GoodModel
+  dataset: CellB
+  performance: results_example/performance/GoodModel_CellB_chromosomes.csv
+  scc: results_example/scc/GoodModel_CellB_scc.csv
+  windows: results_example/performance/GoodModel_CellB_windows.csv
+- model: BlurModel
+  dataset: CellB
+  performance: results_example/performance/BlurModel_CellB_chromosomes.csv
+  scc: results_example/scc/BlurModel_CellB_scc.csv
+  windows: results_example/performance/BlurModel_CellB_windows.csv
+- model: SeqModel
+  dataset: CellB
+  performance: results_example/performance/SeqModel_CellB_chromosomes.csv
+  scc: results_example/scc/SeqModel_CellB_scc.csv
+  windows: results_example/performance/SeqModel_CellB_windows.csv
+- model: GoodModel
+  dataset: CellC
+  performance: results_example/performance/GoodModel_CellC_chromosomes.csv
+  scc: results_example/scc/GoodModel_CellC_scc.csv
+  windows: results_example/performance/GoodModel_CellC_windows.csv
+- model: BlurModel
+  dataset: CellC
+  performance: results_example/performance/BlurModel_CellC_chromosomes.csv
+  scc: results_example/scc/BlurModel_CellC_scc.csv
+  windows: results_example/performance/BlurModel_CellC_windows.csv
+- model: SeqModel
+  dataset: CellC
+  performance: results_example/performance/SeqModel_CellC_chromosomes.csv
+  scc: results_example/scc/SeqModel_CellC_scc.csv
+  windows: results_example/performance/SeqModel_CellC_windows.csv
+options:
+  alpha: 0.05
+  pairwise_correction: holm
+  negative: clip
+  block_mb: 1
+  min_blocks: 2
+  min_ref_blocks: 3
+  mixed_model: true

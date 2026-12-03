@@ -1,0 +1,53 @@
+# Example: cell-type specificity of the synthetic models in 3 cell lines (run from the repository root)
+output_dir: results_example/cellspec
+format: csv
+cells: [CellA, CellB, CellC]
+ground_truth: Raw Hi-C
+callers:
+  SIP:
+    format: sip
+    sets:
+      Raw Hi-C:  "example_data/loops/SIP/{cell}/Raw_Loops.txt"
+      GoodModel: "example_data/loops/SIP/{cell}/GoodModel_Loops.txt"
+      BlurModel: "example_data/loops/SIP/{cell}/BlurModel_Loops.txt"
+      SeqModel:  "example_data/loops/SIP/{cell}/SeqModel_Loops.txt"
+  HiCCUPS:
+    format: hiccups
+    sets:
+      Raw Hi-C:  "example_data/loops/HiCCUPS/{cell}/Raw_merged_loops.bedpe"
+      GoodModel: "example_data/loops/HiCCUPS/{cell}/GoodModel_merged_loops.bedpe"
+      BlurModel: "example_data/loops/HiCCUPS/{cell}/BlurModel_merged_loops.bedpe"
+      SeqModel:  "example_data/loops/HiCCUPS/{cell}/SeqModel_merged_loops.bedpe"
+  Mustache:
+    format: mustache
+    sets:
+      Raw Hi-C:  "example_data/loops/Mustache/{cell}/Raw_mustache.tsv"
+      GoodModel: "example_data/loops/Mustache/{cell}/GoodModel_mustache.tsv"
+      BlurModel: "example_data/loops/Mustache/{cell}/BlurModel_mustache.tsv"
+      SeqModel:  "example_data/loops/Mustache/{cell}/SeqModel_mustache.tsv"
+  LASCA:
+    format: lasca
+    sets:
+      Raw Hi-C:  "example_data/loops/LASCA/{cell}/Raw"
+      GoodModel: "example_data/loops/LASCA/{cell}/GoodModel"
+      BlurModel: "example_data/loops/LASCA/{cell}/BlurModel"
+      SeqModel:  "example_data/loops/LASCA/{cell}/SeqModel"
+references:
+  CTCF ChIA-PET:
+    CellA: example_data/references/CellA/CTCF_ChIA-PET.bedpe
+    CellB: example_data/references/CellB/CTCF_ChIA-PET.bedpe
+    CellC: example_data/references/CellC/CTCF_ChIA-PET.bedpe
+  H3K27ac HiChIP:
+    CellA: example_data/references/CellA/H3K27ac_HiChIP.bedpe
+    CellB: example_data/references/CellB/H3K27ac_HiChIP.bedpe
+    CellC: example_data/references/CellC/H3K27ac_HiChIP.bedpe
+options:
+  resolution: 10000
+  tolerance: 1
+  min_distance: 10000
+  max_distance: 2000000
+  min_loops: 10                   # small example: 10 instead of 30
+  specific_mode: union_callers
+  n_boot: 200
+  seed: 1
+  n_ref: 1000

@@ -1,0 +1,22 @@
+name: hicbench
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.11
+  - numpy
+  - scipy
+  - pandas
+  - statsmodels
+  - pyyaml
+  - scikit-image
+  - cooler
+  - openpyxl
+  - pytest
+  - openjdk=17          # juicer tools (hicbench convert -> .hic)
+  - pip
+  - pip:
+      - hic-straw       # read .hic in Python (hicbench scc / adapt contact)
+      - -e .
+# optional, for FID:      pip install torch torchmetrics torch-fidelity
+# optional, R engine SCC: R >= 4.3 with BiocManager::install("hicrep"), install.packages("strawr"), BiocManager::install("rhdf5")

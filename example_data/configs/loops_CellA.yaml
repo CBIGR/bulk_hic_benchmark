@@ -1,0 +1,47 @@
+# Example: loop evidence of the synthetic CellA (run from the repository root)
+output_dir: results_example/loops_CellA
+format: csv
+ground_truth: Raw Hi-C
+callers:
+  SIP:
+    format: sip
+    sets:
+      Raw Hi-C:  example_data/loops/SIP/CellA/Raw_Loops.txt
+      GoodModel: example_data/loops/SIP/CellA/GoodModel_Loops.txt
+      BlurModel: example_data/loops/SIP/CellA/BlurModel_Loops.txt
+      SeqModel:  example_data/loops/SIP/CellA/SeqModel_Loops.txt
+  HiCCUPS:
+    format: hiccups
+    sets:
+      Raw Hi-C:  example_data/loops/HiCCUPS/CellA/Raw_merged_loops.bedpe
+      GoodModel: example_data/loops/HiCCUPS/CellA/GoodModel_merged_loops.bedpe
+      BlurModel: example_data/loops/HiCCUPS/CellA/BlurModel_merged_loops.bedpe
+      SeqModel:  example_data/loops/HiCCUPS/CellA/SeqModel_merged_loops.bedpe
+  Mustache:
+    format: mustache
+    sets:
+      Raw Hi-C:  example_data/loops/Mustache/CellA/Raw_mustache.tsv
+      GoodModel: example_data/loops/Mustache/CellA/GoodModel_mustache.tsv
+      BlurModel: example_data/loops/Mustache/CellA/BlurModel_mustache.tsv
+      SeqModel:  example_data/loops/Mustache/CellA/SeqModel_mustache.tsv
+  LASCA:
+    format: lasca
+    sets:
+      Raw Hi-C:  example_data/loops/LASCA/CellA/Raw
+      GoodModel: example_data/loops/LASCA/CellA/GoodModel
+      BlurModel: example_data/loops/LASCA/CellA/BlurModel
+      SeqModel:  example_data/loops/LASCA/CellA/SeqModel
+resources:
+  gtf: example_data/resources/genes.gtf.gz
+  enhancers: example_data/resources/CellA_enhancers.bed
+  chipatlas: example_data/resources/CellA_chipatlas.bed
+  collectri: example_data/resources/collectri.csv
+  knocktf: example_data/resources/CellA_knocktf.csv
+interaction_evidence:
+  CTCF: example_data/references/CellA/CTCF_ChIA-PET.bedpe
+  H3K27ac: example_data/references/CellA/H3K27ac_HiChIP.bedpe
+options:
+  evidence_mode: pairwise
+  match_slack: 1000
+  recovery_offset: 50
+  min_marks: 2

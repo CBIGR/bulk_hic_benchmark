@@ -1,0 +1,62 @@
+# ==========================================================================================
+# .gitignore of hicbench
+# Commit: the package (hicbench/), configs/, examples/, tests/, README.md, LICENSE,
+#         pyproject.toml, environment.yml and the small synthetic example_data/ (~4 MB).
+# Never commit: results, real data, caches, build / install folders.
+# ==========================================================================================
+
+# ---- Python caches, builds, installs ------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+*.egg
+build/
+dist/
+.eggs/
+pip-wheel-metadata/
+.venv/
+venv/
+env/
+
+# ---- test / tool caches --------------------------------------------------------------------
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# ---- outputs of hicbench -------------------------------------------------------------------
+results/
+results_example/
+*.log
+
+# ---- real (large) data: keep it outside the repository -----------------------------------
+*.hic
+*.cool
+*.mcool
+*.bedpe
+*.npz
+*.npy
+*.tsv.gz
+
+# ---- the synthetic example data IS committed (overrides the data rules above) -------------
+!example_data/
+!example_data/**
+
+# ---- R, editors, operating system ----------------------------------------------------------
+.Rhistory
+.RData
+.Rproj.user/
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+*Zone.Identifier
+
+# ---- exports of the README (the source is README.md) ----------------------------------------
+README.html
+README.pdf

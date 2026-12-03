@@ -1,0 +1,38 @@
+# hicbench compare --config configs/compare_example.yaml
+# Model comparison on the per-chromosome tables written by `hicbench performance` (+ `hicbench scc`).
+output_dir: results/compare
+format: both
+metrics: [isl_pearson, oe, scc, norm_inv_mse, dsc]   # any <metric>_mean column; norm_inv_mse is derived from mse
+
+runs:                             # one entry per model x dataset
+  - model: C.Origami
+    dataset: K562
+    performance: results/performance/C.Origami_K562_chromosomes.csv
+    scc: results/scc/C.Origami_K562_scc.csv
+    windows: results/performance/C.Origami_K562_windows.csv     # optional: window-level tests
+  - model: C.Origami
+    dataset: IMR90                # training cell line of C.Origami
+    performance: results/performance/C.Origami_IMR90_chromosomes.csv
+    scc: results/scc/C.Origami_IMR90_scc.csv
+    windows: results/performance/C.Origami_IMR90_windows.csv
+    trained_cell_line: true
+    train_chromosomes: [1, 2, 3, 4, 6, 7, 8, 9, 11, 12, 13, 14, 16, 17, 18, 19, 20, 21, 22]
+  - model: Epiphany
+    dataset: K562
+    performance: results/performance/Epiphany_K562_chromosomes.csv
+    scc: results/scc/Epiphany_K562_scc.csv
+    windows: results/performance/Epiphany_K562_windows.csv
+  - model: HiCDiffusion
+    dataset: K562
+    performance: results/performance/HiCDiffusion_K562_chromosomes.csv
+    scc: results/scc/HiCDiffusion_K562_scc.csv
+    windows: results/performance/HiCDiffusion_K562_windows.csv
+
+options:
+  alpha: 0.05
+  pairwise_correction: holm       # holm | fdr_bh | bonferroni (pairwise Wilcoxon over model pairs)
+  negative: clip                  # negative correlations: clip (to 0) | abs | none
+  block_mb: 10                    # chromosome-drop test: windows averaged in blocks of this size
+  min_blocks: 3
+  min_ref_blocks: 5
+  mixed_model: false              # also fit value ~ C(model) + (1 | chromosome)
