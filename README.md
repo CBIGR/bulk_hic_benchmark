@@ -100,11 +100,11 @@ Prediction and ground truth must have the same windows (same keys and matrix siz
 
 | kind | input | used for |
 |---|---|---|
-| `npy-dir` | folder with one `.npy` per window (`{prefix}{chrom}_{start}.npy`) | C.Origami, HiCDiffusion, GRACHIP, HiCompass |
-| `npz-keys` | one npz per chromosome, window start as key (e.g. `gt_chr1.npz`) | ground-truth files of the original scripts |
+| `npy-dir` | folder with one `.npy` per window (`{prefix}{chrom}_{start}.npy`) | C.Origami, GRACHIP |
+| `npz-keys` | one npz per chromosome, window start as key (e.g. `gt_chr1.npz`) | HiCDiffusion |
 | `pairs` | long table per chromosome `start1 start2 value` (pattern with `{chrom}`) | Epiphany |
 | `strip` | ChromaFold strip output (`prediction_<cell>_<chrom>.npz`, rows × 2b) | ChromaFold |
-| `contact` | `.cool` / `.mcool` / `.hic` | ground truth from experimental Hi-C |
+| `contact` | `.cool` / `.mcool` / `.hic` | ground truth from experimental Hi-C, HiCompass |
 
 ```bash
 hicbench adapt npy-dir pred/corigami/K562/npy  maps/corigami_K562_pred --res 8192
